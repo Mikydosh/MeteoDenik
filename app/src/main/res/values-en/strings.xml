@@ -82,4 +82,7 @@
     <string name="chyba_neplatna_odpoved">The server sent an unexpected response. If you are on public Wi-Fi, sign in to it.</string>
     <string name="chyba_jina_site">The connection could not be completed.</string>
     <string name="akce_zkusit_znovu">Try again</string>
+
+    <string name="akce_naplanovat">Schedule update</string>
+    <string name="akce_aktualizovat_hned">Update now</string>
 </resources>
