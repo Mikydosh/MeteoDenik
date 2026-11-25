@@ -85,4 +85,8 @@
 
     <string name="akce_naplanovat">Schedule update</string>
     <string name="akce_aktualizovat_hned">Update now</string>
+    <string name="historie_nacti">Load history</string>
+    <string name="historie_chyba">Error: %1$s</string>
+    <string name="historie_stav_ulohy">Task status: %1$s</string>
+    <string name="historie_naplanovat">Schedule history</string>
 </resources>
