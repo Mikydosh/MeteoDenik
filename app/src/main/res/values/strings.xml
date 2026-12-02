@@ -86,4 +86,11 @@
     <string name="chyba_neplatna_odpoved">Server poslal neočekávanou odpověď. Pokud jste na veřejné Wi-Fi, přihlaste se do ní.</string>
     <string name="chyba_jina_site">Spojení se nepovedlo dokončit.</string>
     <string name="akce_zkusit_znovu">Zkusit znovu</string>
+
+    <string name="akce_naplanovat">Naplánovat aktualizaci</string>
+    <string name="akce_aktualizovat_hned">Aktualizovat hned</string>
+    <string name="historie_nacti">Načti historii</string>
+    <string name="historie_chyba">Chyba: %1$s</string>
+    <string name="historie_stav_ulohy">Stav úlohy: %1$s</string>
+    <string name="historie_naplanovat">Naplánovat historii</string>
 </resources>

@@ -10,6 +10,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 import javax.inject.Singleton
+import android.util.Log
 
 @Singleton
 class MeteoRepositoryImpl @Inject constructor(
@@ -21,6 +22,7 @@ class MeteoRepositoryImpl @Inject constructor(
         dao.sledujMestaSMerenimi().map { radky -> radky.map { it.doDomeny() } }
 
     override suspend fun obnovPocasi(): DuvodSelhani? {
+        Log.d("Vlakna", "obnovPocasi(): ${Thread.currentThread().name}")
         var prvniChyba: DuvodSelhani? = null
         for (mesto in dao.nactiMesta()) {
             // toDomain() zůstává UVNITŘ bezpecneVolani, aby se chytila i chyba parsování

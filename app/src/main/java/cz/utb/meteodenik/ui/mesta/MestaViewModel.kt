@@ -13,6 +13,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+import android.util.Log
 
 @HiltViewModel
 class MestaViewModel @Inject constructor(
@@ -45,7 +46,9 @@ class MestaViewModel @Inject constructor(
     fun obnov() {
         viewModelScope.launch {
             stavAkce.update { it.copy(nacitaSe = true, chyba = null) }
-            val chyba = repository.obnovPocasi()      // vrací jen důvod selhání, ne data
+            Log.d("Vlakna", "obnov() před: ${Thread.currentThread().name}")
+            val chyba = repository.obnovPocasi()
+            Log.d("Vlakna", "obnov() po: ${Thread.currentThread().name}")
             stavAkce.update { it.copy(nacitaSe = false, chyba = chyba) }
         }
     }
