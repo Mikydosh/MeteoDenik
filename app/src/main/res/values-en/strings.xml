@@ -89,4 +89,6 @@
     <string name="historie_chyba">Error: %1$s</string>
     <string name="historie_stav_ulohy">Task status: %1$s</string>
     <string name="historie_naplanovat">Schedule history</string>
+
+    <string name="export_csv">Share city list as CSV</string>
 </resources>

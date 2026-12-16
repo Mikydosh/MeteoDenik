@@ -93,4 +93,6 @@
     <string name="historie_chyba">Chyba: %1$s</string>
     <string name="historie_stav_ulohy">Stav úlohy: %1$s</string>
     <string name="historie_naplanovat">Naplánovat historii</string>
+
+    <string name="export_csv">Sdílet seznam měst jako CSV</string>
 </resources>
