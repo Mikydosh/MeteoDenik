@@ -22,6 +22,16 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import cz.utb.meteodenik.R
 import cz.utb.meteodenik.prace.Planovac
+import android.content.Intent
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Share
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.runtime.rememberCoroutineScope
+import cz.utb.meteodenik.data.CsvExport
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 // Stavová obálka: jediná funkce, která zná ViewModel.
 @OptIn(ExperimentalMaterial3Api::class)
@@ -32,6 +42,7 @@ fun SeznamMestObrazovka(
 ) {
     val stav by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     Scaffold(
         topBar = {
             TopAppBar(
@@ -41,6 +52,17 @@ fun SeznamMestObrazovka(
                     titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer
                 ),
                 actions = {
+                    IconButton(onClick = {
+                        scope.launch {
+                            val uri = withContext(Dispatchers.IO) { CsvExport.vytvorCsv(context, stav.mesta) }
+                            context.startActivity(Intent.createChooser(CsvExport.sdilejIntent(uri), null))
+                        }
+                    }) {
+                        Icon(
+                            imageVector = Icons.Default.Share,
+                            contentDescription = stringResource(R.string.export_csv)
+                        )
+                    }
                     TextButton(onClick = { viewModel.obnov() }) {
                         Text(stringResource(R.string.akce_obnovit))
                     }
